@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Грибная Лавка - Свежие грибы с доставкой</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Хедер -->
+        <header class="header" id="header"></header>
+
+        <!-- Основной контент -->
+        <main class="main">
+            <section class="products" id="products-section">
+                <div class="container">
+                    <div class="products__header">
+                        <h1 class="products__title">Наш каталог грибов</h1>
+                        <button class="btn btn--primary" id="add-product-btn">Добавить товар</button>
+                    </div>
+                    <div class="products-grid" id="products-grid"></div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Корзина -->
+        <div class="cart-modal" id="cart-modal">
+            <div class="cart-modal__content">
+                <div class="cart-modal__header">
+                    <h2>Корзина</h2>
+                    <button class="cart-modal__close" id="cart-close">&times;</button>
+                </div>
+                <div class="cart-items" id="cart-items"></div>
+                
+                <!-- Секция промокода -->
+                <div class="cart-promocode" id="promocode-section" style="display: none;">
+                    <div class="promocode-form">
+                        <input type="text" class="promocode-input" id="promocode-input" placeholder="Введите промокод">
+                        <button class="btn btn--secondary btn--small" id="apply-promocode-btn">Применить</button>
+                    </div>
+                </div>
+                
+                <div class="cart-subtotal" id="cart-subtotal">
+                    <span>Подытог:</span>
+                    <span id="subtotal-price">0 ₽</span>
+                </div>
+                <div id="cart-discount"></div>
+                <div class="cart-total">
+                    <span>Итого:</span>
+                    <span id="cart-total-price">0 ₽</span>
+                </div>
+                <button class="btn btn--primary btn--full" id="checkout-btn">Оформить заказ</button>
+            </div>
+        </div>
+
+        <!-- Модальное окно добавления товара -->
+        <div class="modal" id="add-product-modal">
+            <div class="modal__content">
+                <div class="modal__header">
+                    <h2>Добавить новый товар</h2>
+                    <button class="modal__close" id="modal-close">&times;</button>
+                </div>
+                <form class="product-form" id="product-form">
+                    <div class="form-group">
+                        <label for="product-name">Название товара</label>
+                        <input type="text" id="product-name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="product-price">Цена (₽)</label>
+                        <input type="number" id="product-price" name="price" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="product-description">Описание</label>
+                        <textarea id="product-description" name="description" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="product-image">Изображение</label>
+                        <input type="file" id="product-image" name="image" accept="image/*">
+                        <div class="image-preview" id="image-preview"></div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn--secondary" id="cancel-btn">Отмена</button>
+                        <button type="submit" class="btn btn--primary">Добавить товар</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Кнопка корзины -->
+        <button class="cart-btn" id="cart-btn">
+            <span class="cart-btn__icon">🛒</span>
+            <span class="cart-btn__count" id="cart-count">0</span>
+        </button>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
